@@ -1,0 +1,18 @@
+# Local server and unused source/draft files
+server.py
+after_hero.mp4
+heerosection.mp4
+netlify-deploy/
+*.log
+
+# Unused draft assets
+assets/arch-invite.mp4
+assets/arch-poster.jpg
+assets/arch-source.jpg
+assets/hero-kovil.mp4
+assets/kovil-source.jpg
+assets/maroon-lotus-invite.jpg
+assets/scene1-lake.jpg
+assets/scene1b-talking.jpg
+assets/scene2-chase.jpg
+assets/scene3-closing.jpg

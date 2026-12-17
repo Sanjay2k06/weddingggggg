@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramesh Weds Aruna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Section 1: Hero Section (heerosection.mp4, watermark-free, 0.01s start) -->
+  <section class="runway runway--hero" id="heroRunway">
+    <div class="sticky">
+      <div class="video-shell" id="heroShell">
+        <video
+          id="heroVideo"
+          class="full-video"
+          src="assets/hero-clean.mp4#t=0.01"
+          poster="assets/hero-poster.jpg"
+          preload="auto"
+          muted
+          playsinline
+          webkit-playsinline
+          disablepictureinpicture
+        ></video>
+      </div>
+
+      <!-- Pure Borderless Wording Synced Across Gopuram -> Doors -> Sanctum -->
+      <div class="hero-words">
+        <div class="word-beat is-active" id="beat0">
+          <p class="word-kicker">RAMESH WEDS ARUNA · DECEMBER 18, 2026</p>
+          <h1 class="word-title">
+            <span>Ramesh</span>
+            <em>weds</em>
+            <span>Aruna</span>
+          </h1>
+        </div>
+
+        <div class="word-beat" id="beat1" aria-hidden="true">
+          <p class="word-kicker">THE SACRED CEREMONY</p>
+          <h2 class="word-heading">Two Hearts, <em>One Promise</em></h2>
+          <p class="word-sub">Friday, December 18, 2026 · 7:30 AM – 9:00 AM IST</p>
+        </div>
+
+        <div class="word-beat" id="beat2" aria-hidden="true">
+          <p class="word-kicker">WITH BLESSINGS &amp; LOVE</p>
+          <h2 class="word-heading">Step Into <em>Our Forever</em></h2>
+          <p class="word-sub">Sri Kapaleeshwarar Heritage Mandapam · Mylapore, Chennai</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Sunlit Temple Corridor Background + Scroll-Revealed Invitation Text -->
+  <section class="runway runway--invite" id="inviteRunway">
+    <div class="sticky">
+      <!-- Animated Temple Background -->
+      <div class="temple-bg-wrap" id="templeBgWrap">
+        <img
+          id="templeBgImg"
+          class="temple-bg-img"
+          src="assets/temple-bg.jpg"
+          alt="Sunlit South Indian temple corridor with mango leaves, jasmine garlands, brass oil lamps, and gopuram"
+        />
+      </div>
+
+      <!-- Soft Local Radial Contrast Mist (Zero Borders / Zero Boxes) -->
+      <div class="temple-soft-glow" aria-hidden="true"></div>
+
+      <!-- Floating Sunbeam Motes Canvas -->
+      <canvas class="fx-canvas" id="inviteParticles" aria-hidden="true"></canvas>
+
+      <!-- Borderless Invitation Typography Revealed on Scroll -->
+      <div class="invite-stage" id="inviteStage">
+        <!-- Both Families & Both Names (Ramesh & Aruna) Reveal Together -->
+        <div class="inv-couple-row inv-reveal" id="invBothNames">
+          <div class="inv-family-block">
+            <p class="inv-parents">Subramaniam &amp; Amirthavalli</p>
+            <p class="inv-request">request your blessings for their beloved son</p>
+            <p class="inv-name">Ramesh</p>
+          </div>
+
+          <div class="inv-amp-sep" aria-hidden="true">
+            <span class="inv-line-seg"></span>
+            <span class="inv-amp">&amp;</span>
+            <span class="inv-line-seg"></span>
+          </div>
+
+          <div class="inv-family-block">
+            <p class="inv-parents">Murugan &amp; Mariyammal</p>
+            <p class="inv-request">request the honour of your presence at the wedding of their beloved daughter</p>
+            <p class="inv-name">Aruna</p>
+          </div>
+        </div>
+
+        <!-- Blessing Verse -->
+        <p class="inv-blessing inv-reveal" id="invBlessing">
+          May Lord Murugan bless the couple with everlasting love, happiness,
+          prosperity and togetherness. May their new journey be filled with
+          divine blessings and beautiful memories.
+        </p>
+
+        <!-- Ceremony Timing & Venue -->
+        <div class="inv-timing-block inv-reveal" id="invTiming">
+          <p class="inv-date">FRIDAY, DECEMBER 18, 2026 · 7:30 AM – 9:00 AM IST</p>
+          <p class="inv-venue">Sri Kapaleeshwarar Heritage Mandapam · Mylapore, Chennai</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: HDR Couple Embrace Video Scroll Reveal (Watermark-Free, 0.01s start) -->
+  <section class="runway runway--couple" id="coupleRunway">
+    <div class="sticky">
+      <div class="video-shell" id="coupleShell">
+        <video
+          id="coupleVideo"
+          class="full-video"
+          src="assets/couple-hdr.mp4#t=0.01"
+          poster="assets/couple-hdr-poster.jpg"
+          preload="auto"
+          muted
+          playsinline
+          webkit-playsinline
+          disablepictureinpicture
+        ></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Remaining Wedding Details Inside Marigold Mandap Arch -->
+  <section class="runway runway--mandap" id="mandapRunway" aria-label="Wedding Schedule, Venue and Countdown">
+    <div class="sticky sticky--mandap">
+      <div class="mandap-bg-wrap" id="mandapBgWrap">
+        <img
+          class="mandap-bg-img"
+          src="assets/marigold-mandap-bg.jpg"
+          alt="Marigold floral wedding mandap arch with yellow drapes"
+        />
+      </div>
+
+      <canvas class="fx-canvas" id="mandapParticles" aria-hidden="true"></canvas>
+
+      <div class="mandap-content" id="mandapContent">
+        <div class="mandap-block mandap-reveal" id="mandapHead">
+          <p class="mandap-eyebrow">SAVE THE DATE</p>
+          <p class="mandap-savedate">DECEMBER 18, 2026</p>
+          <h2 class="mandap-title">Ramesh <em>weds</em> Aruna</h2>
+          <p class="mandap-sub">Friday · 7:30 AM – 9:00 AM IST · Sri Kapaleeshwarar Heritage Mandapam, Chennai</p>
+        </div>
+
+        <div class="mandap-schedule mandap-reveal" id="mandapSchedule">
+          <div class="mandap-event">
+            <span class="mandap-event__time">DEC 17 · 6:30 PM</span>
+            <h3 class="mandap-event__name">Music &amp; Floral Reception</h3>
+            <p class="mandap-event__place">Banyan Courtyard · Mylapore</p>
+          </div>
+
+          <div class="mandap-event">
+            <span class="mandap-event__time">DEC 18 · 7:30 AM – 9:00 AM</span>
+            <h3 class="mandap-event__name">Sacred Wedding Ceremony</h3>
+            <p class="mandap-event__place">Sri Kapaleeshwarar Heritage Mandapam</p>
+          </div>
+        </div>
+
+        <div class="mandap-countdown mandap-reveal" id="mandapCountdown" aria-live="polite">
+          <div class="cd-unit">
+            <span class="cd-num" id="cdDays">00</span>
+            <span class="cd-lbl">Days</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-num" id="cdHours">00</span>
+            <span class="cd-lbl">Hours</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-num" id="cdMins">00</span>
+            <span class="cd-lbl">Mins</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-num" id="cdSecs">00</span>
+            <span class="cd-lbl">Secs</span>
+          </div>
+        </div>
+
+        <div class="mandap-actions mandap-reveal" id="mandapActions">
+          <a
+            class="mandap-btn mandap-btn--primary"
+            href="https://maps.google.com/?q=Mylapore+Chennai"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Venue Directions ↗
+          </a>
+          <button type="button" class="mandap-btn mandap-btn--soft" id="replayTopBtn">
+            ↺ Replay Story
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: HD Reception Invitation Video Scroll Reveal (0.01s start, full-bleed) -->
+  <section class="runway runway--reception" id="receptionRunway" aria-label="Wedding Reception Video Invitation">
+    <div class="sticky">
+      <div class="video-shell" id="receptionShell">
+        <video
+          id="receptionVideo"
+          class="full-video"
+          src="assets/reception-hd.mp4#t=0.01"
+          poster="assets/reception-poster.jpg"
+          preload="auto"
+          muted
+          playsinline
+          webkit-playsinline
+          disablepictureinpicture
+        ></video>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

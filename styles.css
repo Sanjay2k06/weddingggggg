@@ -1,0 +1,633 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #120d0a;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #120d0a;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.runway {
+  position: relative;
+}
+
+.runway--hero {
+  height: 400vh;
+}
+
+.runway--invite {
+  height: 360vh;
+}
+
+.runway--couple {
+  height: 400vh;
+}
+
+.runway--mandap {
+  height: 320vh;
+  background: #efe0cc;
+}
+
+.runway--reception {
+  height: 460vh;
+  background: #1a110c;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+/* ==========================================================================
+   Section 1: Hero Video (0.01s start, borderless)
+   ========================================================================== */
+.video-shell {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.full-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.hero-words {
+  position: relative;
+  z-index: 4;
+  width: min(900px, 90vw);
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.word-beat {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  border: none;
+  background: transparent;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+
+.word-beat.is-active {
+  visibility: visible;
+}
+
+.word-kicker {
+  margin: 0 0 10px;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(0.7rem, 1.1vw, 0.9rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: #ffe29a;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 1px 4px rgba(0, 0, 0, 0.98);
+}
+
+.word-title {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.24em;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(3rem, 6.4vw, 5.4rem);
+  line-height: 0.98;
+  color: #fffdf8;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.92), 0 2px 10px rgba(0, 0, 0, 0.96);
+}
+
+.word-title em,
+.word-heading em {
+  font-style: italic;
+  font-weight: 500;
+  color: #ffe29a;
+}
+
+.word-title em {
+  font-size: 0.54em;
+}
+
+.word-heading {
+  margin: 0 0 10px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.4vw, 3.7rem);
+  line-height: 1.05;
+  color: #fffdf8;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.92), 0 2px 10px rgba(0, 0, 0, 0.96);
+}
+
+.word-sub {
+  margin: 0;
+  max-width: 560px;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.88rem, 1.25vw, 1.02rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #fffdf8;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.96), 0 1px 4px rgba(0, 0, 0, 0.98);
+}
+
+/* ==========================================================================
+   Section 2: Sunlit Temple Corridor BG + Compact Crisp Scroll-Reveal Text
+   ========================================================================== */
+.temple-bg-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.temple-bg-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  will-change: object-position;
+}
+
+/* Invisible radial shadow mist strictly behind center text for high clarity */
+.temple-soft-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 74% 86% at 50% 50%,
+    rgba(20, 11, 5, 0.58) 0%,
+    rgba(20, 11, 5, 0.34) 58%,
+    rgba(20, 11, 5, 0.06) 86%,
+    transparent 100%
+  );
+}
+
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Full-space, razor-sharp borderless portrait invitation typography */
+.invite-stage {
+  position: relative;
+  z-index: 5;
+  width: min(860px, 90vw);
+  min-height: 84vh;
+  padding: clamp(18px, 3vh, 36px) 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(14px, 2.5vh, 26px);
+  pointer-events: none;
+}
+
+.inv-reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.inv-couple-row {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.8vh, 18px);
+}
+
+.inv-family-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(3px, 0.6vh, 7px);
+}
+
+.inv-parents {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2.7vw, 2.35rem);
+  line-height: 1.15;
+  color: #ffe5a3;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95), 0 1px 4px rgba(0, 0, 0, 0.98);
+}
+
+.inv-request {
+  margin: 0;
+  max-width: 700px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.75vw, 1.48rem);
+  line-height: 1.25;
+  color: #fff6e8;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 1px 4px rgba(0, 0, 0, 0.98);
+}
+
+.inv-name {
+  margin: 2px 0 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(3.1rem, 6vw, 5.1rem);
+  line-height: 0.98;
+  letter-spacing: 0.015em;
+  color: #ffffff;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.95), 0 2px 6px rgba(0, 0, 0, 0.98);
+}
+
+.inv-amp-sep {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: clamp(2px, 0.6vh, 8px) 0;
+}
+
+.inv-line-seg {
+  width: clamp(64px, 10vw, 128px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffe29a, transparent);
+}
+
+.inv-amp {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 2.9vw, 2.55rem);
+  color: #ffe29a;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95);
+}
+
+.inv-blessing {
+  margin: 4px 0 0;
+  max-width: 760px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.12rem, 1.85vw, 1.54rem);
+  line-height: 1.42;
+  color: #fff8ed;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.96), 0 1px 4px rgba(0, 0, 0, 0.98);
+}
+
+.inv-timing-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.inv-date {
+  margin: 0;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(0.92rem, 1.45vw, 1.24rem);
+  letter-spacing: 0.22em;
+  color: #ffe29a;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+}
+
+.inv-venue {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  letter-spacing: 0.04em;
+  color: #fff6e8;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+}
+
+@media (max-width: 700px) {
+  .runway--hero { height: 340vh; }
+  .runway--invite { height: 320vh; }
+  .runway--couple { height: 340vh; }
+  .runway--mandap { height: 300vh; }
+  .runway--reception { height: 380vh; }
+
+  .invite-stage {
+    width: 92vw;
+    min-height: 82dvh;
+    padding: 16px 12px;
+    gap: 12px;
+  }
+
+  .inv-parents {
+    font-size: clamp(1.15rem, 4.6vw, 1.55rem);
+  }
+
+  .inv-request {
+    font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+    max-width: 90vw;
+  }
+
+  .inv-name {
+    font-size: clamp(2.45rem, 10.5vw, 3.4rem);
+  }
+
+  .inv-blessing {
+    font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+  }
+
+  .inv-date {
+    font-size: clamp(0.75rem, 3.1vw, 0.92rem);
+    letter-spacing: 0.14em;
+  }
+
+  .inv-venue {
+    font-size: clamp(0.8rem, 3.2vw, 0.95rem);
+  }
+
+  .mandap-content {
+    margin-top: 12dvh;
+    width: 88vw;
+    gap: 10px;
+  }
+
+  .mandap-eyebrow {
+    font-size: clamp(0.76rem, 3.2vw, 0.95rem);
+    letter-spacing: 0.24em;
+  }
+
+  .mandap-savedate {
+    font-size: clamp(1.05rem, 4.5vw, 1.35rem);
+    letter-spacing: 0.14em;
+  }
+
+  .mandap-title {
+    font-size: clamp(2.1rem, 8.8vw, 2.8rem);
+  }
+
+  .mandap-sub {
+    font-size: clamp(0.84rem, 3.3vw, 1rem);
+  }
+
+  .mandap-schedule {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .mandap-event {
+    padding: 4px 6px;
+  }
+
+  .mandap-countdown {
+    gap: 14px;
+  }
+
+  .cd-num {
+    font-size: clamp(1.3rem, 5.5vw, 1.7rem);
+  }
+
+  .mandap-btn {
+    padding: 10px 18px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   Section 4: Marigold Mandap Arch Remaining Section (Borderless)
+   ========================================================================== */
+.sticky--mandap {
+  background: #efe0cc;
+}
+
+.mandap-bg-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mandap-bg-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.mandap-content {
+  position: relative;
+  z-index: 5;
+  margin-top: 22vh;
+  width: min(620px, 50vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(12px, 1.9vh, 18px);
+}
+
+.mandap-reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.mandap-eyebrow {
+  margin: 0 0 4px;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(0.84rem, 1.35vw, 1.12rem);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: #9e5204;
+  text-shadow: 0 1px 8px rgba(255, 246, 232, 0.75);
+}
+
+.mandap-savedate {
+  margin: 0 0 4px;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.2rem, 2.15vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #8f2218;
+  text-shadow: 0 1px 8px rgba(255, 246, 232, 0.75);
+}
+
+.mandap-title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2.45rem, 4.5vw, 3.85rem);
+  line-height: 0.98;
+  color: #2c170d;
+  text-shadow: 0 1px 10px rgba(255, 246, 232, 0.65);
+}
+
+.mandap-title em {
+  font-style: italic;
+  font-weight: 600;
+  color: #8f2218;
+  font-size: 0.68em;
+}
+
+.mandap-sub {
+  margin: 6px 0 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(0.95rem, 1.35vw, 1.14rem);
+  color: #4a2f1f;
+  text-shadow: 0 1px 8px rgba(255, 246, 232, 0.7);
+}
+
+.mandap-schedule {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mandap-event {
+  padding: 10px 8px;
+}
+
+.mandap-event__time {
+  display: block;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(0.64rem, 0.9vw, 0.76rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #b86b09;
+}
+
+.mandap-event__name {
+  margin: 4px 0 2px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  line-height: 1.15;
+  color: #382115;
+}
+
+.mandap-event__place {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.74rem, 1vw, 0.86rem);
+  color: #6b5241;
+}
+
+.mandap-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.4vw, 28px);
+}
+
+.cd-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cd-num {
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.45rem, 2.5vw, 2.1rem);
+  line-height: 1.1;
+  color: #a82e22;
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-lbl {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7c604c;
+}
+
+.mandap-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.mandap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: none;
+  text-decoration: none;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.25s ease, background 0.25s ease;
+}
+
+.mandap-btn--primary {
+  background: linear-gradient(135deg, #e59c1d 0%, #c43b33 100%);
+  color: #ffffff;
+}
+
+.mandap-btn--primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.mandap-btn--soft {
+  background: rgba(143, 34, 24, 0.12);
+  color: #5c2214;
+}
+
+.mandap-btn--soft:hover {
+  background: rgba(143, 34, 24, 0.22);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
